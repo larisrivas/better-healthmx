@@ -32,19 +32,23 @@
 const $=id=>document.getElementById(id);document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.tab));}));
 $('calculate').onclick=()=>{let age=+$('age').value,w=+$('weight').value,h=+$('height').value;if(age<18||age>100||w<30||w>300||h<120||h>230){alert('Revisa edad, peso y altura. Esta calculadora está diseñada para adultos.');return}let bmr=$('sex').value==='female'?10*w+6.25*h-5*age-161:10*w+6.25*h-5*age+5;let tdee=bmr*+$('activity').value;let kcal=Math.round(tdee*+$('goal').value);let protein=Math.round(w*1.5),fat=Math.round(w*.8),carbs=Math.max(0,Math.round((kcal-protein*4-fat*9)/4));$('patientTitle').textContent='Resultado estimado'+($('name').value?' · '+$('name').value:'');$('kcal').textContent=kcal.toLocaleString('es-MX')+' kcal/día';$('protein').textContent=protein;$('carbs').textContent=carbs;$('fat').textContent=fat;$('equation').textContent=`Metabolismo basal: ${Math.round(bmr)} kcal · Gasto total estimado: ${Math.round(tdee)} kcal. Proteína y grasa calculadas por kg de peso actual; revisar individualmente.`;window.bhTargets={kcal,p:protein,c:carbs,f:fat};$('foodTargetKcal').textContent=kcal.toLocaleString('es-MX')+' kcal';$('foodTargetP').textContent=protein+' g';$('foodTargetC').textContent=carbs+' g';$('foodTargetF').textContent=fat+' g';renderMeals();$('results').classList.add('show')};
 
-// Catálogo demostrativo de porciones habituales. Valores aproximados por porción indicada.
+// Catálogo demostrativo. Carnes, pescados, arroz, pasta, legumbres, tubérculos y verduras: peso cocido. Avena en hojuelas: peso seco. Valores aproximados.
 const foodDB=[
 {id:'egg',name:'Huevo entero',portion:'1 pieza grande',cat:'Proteínas',k:72,p:6.3,c:0.4,f:4.8,fiber:0},
 {id:'eggwhite',name:'Clara de huevo',portion:'1 clara de huevo grande',cat:'Proteínas',k:17,p:3.6,c:0.2,f:0.1,fiber:0},
 {id:'eggwhitepasteurized',name:'Clara de huevo pasteurizada',portion:'100 ml',cat:'Proteínas',k:46,p:10.2,c:0.7,f:0.2,fiber:0},
-{id:'chicken',name:'Pechuga de pollo cocida',portion:'100 g',cat:'Proteínas',k:165,p:31,c:0,f:3.6,fiber:0},
+{id:'chicken',name:'Pechuga de pollo cocida',portion:'100 g cocidos',cat:'Proteínas',k:165,p:31,c:0,f:3.6,fiber:0},
+{id:'beeflean',name:'Carne de res magra cocida (sirloin)',portion:'100 g cocidos',cat:'Proteínas',k:206,p:29,c:0,f:9,fiber:0},
 {id:'tuna',name:'Atún en agua escurrido',portion:'100 g',cat:'Proteínas',k:116,p:26,c:0,f:0.8,fiber:0},
 {id:'greek',name:'Yogur griego natural sin azúcar',portion:'170 g',cat:'Proteínas',k:100,p:17,c:6,f:0,fiber:0},
 {id:'panela',name:'Queso panela',portion:'40 g',cat:'Proteínas',k:88,p:8,c:1.2,f:5.2,fiber:0},
-{id:'fish',name:'Pescado blanco cocido',portion:'120 g',cat:'Proteínas',k:126,p:26,c:0,f:2.2,fiber:0},
+{id:'fish',name:'Tilapia cocida',portion:'100 g cocidos',cat:'Proteínas',k:128,p:26,c:0,f:2.7,fiber:0},
+{id:'salmon',name:'Salmón cocido',portion:'100 g cocidos',cat:'Proteínas',k:206,p:22,c:0,f:12.3,fiber:0},
 {id:'tofu',name:'Tofu firme',portion:'100 g',cat:'Proteínas',k:144,p:17,c:3,f:9,fiber:2},
 {id:'tortilla',name:'Tortilla de maíz',portion:'2 piezas (50 g)',cat:'Carbohidratos',k:104,p:2.8,c:21.6,f:1.4,fiber:2.8},
-{id:'rice',name:'Arroz cocido',portion:'100 g',cat:'Carbohidratos',k:130,p:2.7,c:28,f:0.3,fiber:0.4},
+{id:'rice',name:'Arroz blanco cocido',portion:'100 g cocidos',cat:'Carbohidratos',k:130,p:2.7,c:28,f:0.3,fiber:0.4},
+{id:'brownrice',name:'Arroz integral cocido',portion:'100 g cocidos',cat:'Carbohidratos',k:123,p:2.7,c:25.6,f:1,fiber:1.6},
+{id:'wholewheatpasta',name:'Pasta integral cocida',portion:'100 g cocidos',cat:'Carbohidratos',k:149,p:5.5,c:30.1,f:1.2,fiber:4.5},
 {id:'beans',name:'Frijoles de olla',portion:'100 g',cat:'Carbohidratos',k:127,p:8.7,c:22.8,f:0.5,fiber:6.4},
 {id:'oats',name:'Avena seca',portion:'30 g',cat:'Carbohidratos',k:114,p:3.9,c:19.4,f:2.5,fiber:3},
 {id:'potato',name:'Papa cocida',portion:'150 g',cat:'Carbohidratos',k:131,p:2.8,c:30,f:0.2,fiber:2.7},
